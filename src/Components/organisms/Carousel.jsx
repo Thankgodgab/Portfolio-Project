@@ -2,14 +2,10 @@ import React from 'react'
 
 const services = [
   'BRANDING',
-  'GRAPHIC DESIGN',
   'WEB DEVELOPMENT',
   'MOBILE APP DEVELOPMENT',
   'AI AUTOMATION',
   'CYBER SECURITY',
-  'SOCIAL MEDIA MARKETING',
-  'MOTION GRAPHICS',
-  'BUSINESS GROWTH CONSULTING',
 ]
 
 function Carousel() {

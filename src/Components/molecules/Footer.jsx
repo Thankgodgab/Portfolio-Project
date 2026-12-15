@@ -2,6 +2,7 @@ import React from 'react'
 import * as Motion from 'motion/react-client'
 import { FaArrowUp } from 'react-icons/fa'
 import { siteContent } from '../../constant/websiteContent'
+import { Link } from 'react-router-dom'
 
 function Footer() {
     const { footer } = siteContent;
@@ -40,6 +41,11 @@ function Footer() {
                     viewport={{ once: true }}
                     className="relative w-[180px] h-[180px] flex items-center justify-center cursor-pointer group shrink-0"
                 >
+                    <Link
+                        to="/contact"
+                        aria-label="Get started and contact me"
+                        className="absolute inset-0 z-10 rounded-full"
+                    />
                     <div className="absolute inset-0 animate-[spin_12s_linear_infinite] group-hover:pause-animation">
                         <svg viewBox="0 0 100 100" className="w-full h-full">
                             <defs>
@@ -68,7 +74,7 @@ function Footer() {
                         {footer.description}
                     </p>
                     <div className="flex gap-4">
-                        {footer.socials.map((social, index) => (
+                        {footer.socials.filter((social) => social.href && social.href !== "#").map((social, index) => (
                             <a
                                 key={index}
                                 href={social.href}
@@ -85,9 +91,9 @@ function Footer() {
                     <h4 className="text-primary text-[22px] font-bold">{footer.links.quickLinks.title}</h4>
                     <div className="flex flex-col gap-4">
                         {footer.links.quickLinks.items.map((link, index) => (
-                            <a key={index} href={link.href} className="text-primary/70 text-[16px] hover:text-primary hover:translate-x-2 transition-all duration-300 w-fit">
+                            <Link key={index} to={link.href} className="text-primary/70 text-[16px] hover:text-primary hover:translate-x-2 transition-all duration-300 w-fit">
                                 {link.name}
-                            </a>
+                            </Link>
                         ))}
                     </div>
                 </div>
@@ -96,9 +102,9 @@ function Footer() {
                     <h4 className="text-primary text-[22px] font-bold">{footer.links.services.title}</h4>
                     <div className="flex flex-col gap-4">
                         {footer.links.services.items.map((link, index) => (
-                            <a key={index} href={link.href} className="text-primary/70 text-[16px] hover:text-primary hover:translate-x-2 transition-all duration-300 w-fit">
+                            <Link key={index} to={link.href} className="text-primary/70 text-[16px] hover:text-primary hover:translate-x-2 transition-all duration-300 w-fit">
                                 {link.name}
-                            </a>
+                            </Link>
                         ))}
                     </div>
                 </div>
@@ -107,9 +113,9 @@ function Footer() {
                     <h4 className="text-primary text-[22px] font-bold">{footer.links.viewMyWork.title}</h4>
                     <div className="flex flex-col gap-4">
                         {footer.links.viewMyWork.items.map((link, index) => (
-                            <a key={index} href={link.href} className="text-primary/70 text-[16px] hover:text-primary hover:translate-x-2 transition-all duration-300 w-fit">
+                            <Link key={index} to={link.href} className="text-primary/70 text-[16px] hover:text-primary hover:translate-x-2 transition-all duration-300 w-fit">
                                 {link.name}
-                            </a>
+                            </Link>
                         ))}
                     </div>
                 </div> */}

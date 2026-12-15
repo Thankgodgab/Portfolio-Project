@@ -28,7 +28,7 @@ function About() {
             <AboutApproach />
 
             {/* Capabilities and Strengths Section */}
-            <AboutFeatures />
+            {/* <AboutFeatures /> */}
 
             {/* Tools and Skills Section */}
             <AboutTools />

@@ -2,8 +2,10 @@ import React from 'react'
 import { IoIosArrowRoundForward } from "react-icons/io";
 
 function PortfolioCard({ image, title, category, link, className }) {
+  const projectUrl = link && link !== "#" ? link : null;
+
   return (
-    <div className={`w-full flex flex-col gap-6 group cursor-pointer ${className}`}>
+    <div className={`w-full flex flex-col gap-6 group ${projectUrl ? "cursor-pointer" : ""} ${className}`}>
       {/* Card Image Container */}
       <div className="relative w-full rounded-[40px] overflow-hidden bg-[#1D2432]">
         <img
@@ -14,15 +16,17 @@ function PortfolioCard({ image, title, category, link, className }) {
 
         {/* Hover Overlay */}
         <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center backdrop-blur-[2px]">
-          <a
-            href={link || "#"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-[60px] h-[60px] bg-gradient-to-r from-accent-secondary to-accent rounded-full flex items-center justify-center transform scale-0 group-hover:scale-100 transition-all duration-500 shadow-xl hover:shadow-accent/40"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <IoIosArrowRoundForward size={45} className='text-primary rotate-[-45deg] group-hover:rotate-0 transition-all duration-500' />
-          </a>
+          {projectUrl && (
+            <a
+              href={projectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${title}`}
+              className="w-[60px] h-[60px] bg-gradient-to-r from-accent-secondary to-accent rounded-full flex items-center justify-center transform scale-0 group-hover:scale-100 transition-all duration-500 shadow-xl hover:shadow-accent/40"
+            >
+              <IoIosArrowRoundForward size={45} className='text-primary rotate-[-45deg] group-hover:rotate-0 transition-all duration-500' />
+            </a>
+          )}
         </div>
       </div>
 

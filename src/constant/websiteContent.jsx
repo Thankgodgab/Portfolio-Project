@@ -68,7 +68,7 @@ export const siteContent = {
     buttonText: "Work With Me",
     image: heroImage,
     stats: {
-      yearsOfExperience: "4+",
+      yearsOfExperience: "3+",
       clientsText: "Happy Clients",
     },
   },
@@ -76,10 +76,9 @@ export const siteContent = {
     title: "Who Is ",
     titleSpan: "Gabriel ThankGod?",
     paragraphs: [
-      "I am Gabriel Thankgod a digital solutions professional with expertise across web development, mobile applications, AI automation, cybersecurity, branding, motion graphics, business growth strategy, and social media marketing.",
-      "My work is built on one belief: technology should solve real problems and create measurable value. Every project I take on from engineering a full-stack application to building a cybersecurity framework is driven by precision, professionalism, and outcomes that matter.",
-      "I have worked with startups and established organisations across Nigeria and Africa, helping them leverage digital tools to compete at a higher level. My edge is not just technical skill it is the ability to think strategically and translate that thinking into solutions that actually move the needle.",
-      "Eight disciplines. One professional. Everything your digital presence needs, built to work together.",
+      "I am Gabriel Thankgod a digital solutions professional with expertise across web development, mobile applications, AI automation, cybersecurity & branding.",
+      "My work is built on one belief, technology should solve real problems and create measurable value. Every project I take on from engineering a full-stack application to building a cybersecurity framework is driven by precision, professionalism, and outcomes that matter.",
+      "I have worked with startups and established organisations across Nigeria and the world at large, helping them leverage digital tools to compete at a higher level. My edge is not just technical skill it is the ability to think strategically and translate that thinking into solutions that actually move the needle.",
     ],
     contact: {
       emailText: "Email us at",
@@ -92,10 +91,10 @@ export const siteContent = {
     image: aboutImage,
   },
   services: {
-    title: "Eight specialized disciplines",
+    title: "Five specialized disciplines",
     titleSpan: " One professional",
     description:
-      "Eight specialized disciplines. One professional. Integrated solutions that work together not just side by side.",
+      "Five specialized disciplines. One professional. Integrated solutions that work together not just side by side.",
     buttonText: "View All Services",
     footerTextStart: "Elevate your business with creative online solutions.",
     footerTextSpan: " Let’s bring your vision to life today!",
@@ -120,10 +119,6 @@ export const siteContent = {
       {
         icon: <GiPadlock size={50} className="text-accent" />,
         title: "Cybersecurity",
-      },
-      {
-        icon: <FaMeta size={50} className="text-accent" />,
-        title: "Social Media Marketing",
       },
     ],
   },
@@ -156,6 +151,18 @@ export const siteContent = {
         icon: FaNodeJs,
         iconColor: "text-green-500",
       },
+      {
+        name: "React Native",
+        level: "70%",
+        icon: AiOutlineAndroid,
+        iconColor: "text-green-500",
+      },
+      {
+        name: "Canva",
+        level: "90%",
+        icon: IoBrushOutline,
+        iconColor: "text-purple-500",
+      },
       { name: "Git", level: "80%", icon: FaGitAlt, iconColor: "text-red-500" },
     ],
   },
@@ -174,14 +181,14 @@ export const siteContent = {
         image: portfolio1,
         title: "Contruction Company Website",
         category: "Web Developement",
-        link: "#",
+        link: "https://macbean-construction.web.app/",
       },
       {
         id: 2,
         image: portfolio2,
         title: "Real Estate Website",
         category: "Web Developement",
-        link: "#",
+        link: "",
       },
       {
         id: 3,
@@ -471,10 +478,6 @@ export const siteContent = {
         desc: "Engineering high-performance web applications using React, Node.js, and modern tools to automate workflows and drive conversions.",
       },
       {
-        title: "Strategic Property Advisory",
-        desc: "Expert guidance in real estate acquisitions, property analysis, and wealth creation across Nigeria's dynamic real estate sector.",
-      },
-      {
         title: "User-Centric Design",
         desc: "Designing clean, responsive, and accessible interfaces that engage users and optimize their digital experience.",
       },
@@ -510,11 +513,6 @@ export const siteContent = {
         type: "Backend APIs & Databases",
         percentage: 85,
       },
-      {
-        name: "Real Estate Consulting",
-        type: "Valuation, Markets & Negotiation",
-        percentage: 90,
-      },
     ],
   },
 
@@ -542,10 +540,6 @@ export const siteContent = {
       {
         title: "Branding",
         percentage: 70,
-      },
-      {
-        title: "Social Media Marketing ",
-        percentage: 80,
       },
     ],
   },

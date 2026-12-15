@@ -35,9 +35,7 @@ function ServicesSection() {
               <p className="text-[18px] font-normal text-white leading-[24px]">
                 {services.description}
               </p>
-              <button className="w-fit">
-                <CtaBtn text={services.buttonText} />
-              </button>
+              <CtaBtn text={services.buttonText} to="/services" />
             </motion.div>
         </div>
 

@@ -34,9 +34,7 @@ function PortfolioSection() {
           <p className="text-[18px] md:text-[20px] font-normal text-white/80 leading-relaxed max-w-[600px]">
            {portfolio.description}
           </p>
-          <button className="w-fit">
-            <CtaBtn text={portfolio.buttonText} />
-          </button>
+          <CtaBtn text={portfolio.buttonText} to="/portfolio" />
         </motion.div>
       </div>
 

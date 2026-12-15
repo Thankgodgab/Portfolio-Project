@@ -4,6 +4,7 @@ import { PiTarget, PiEye, PiTrophy, PiPlayBold } from 'react-icons/pi'
 import SubTitle from './SubTitle'
 import Card from '../molecules/Card'
 import { siteContent } from '../../constant/websiteContent'
+import { Link } from 'react-router-dom'
 
 function AboutApproach() {
     const { aboutApproach } = siteContent;
@@ -89,9 +90,9 @@ function AboutApproach() {
                         <div className="relative flex items-center justify-center">
                             <span className="animate-ping absolute inline-flex h-20 w-20 rounded-full bg-accent/20 opacity-75"></span>
                             <span className="animate-pulse absolute inline-flex h-16 w-16 rounded-full bg-accent/40 opacity-75"></span>
-                            <button className="relative w-14 h-14 rounded-full bg-gradient-to-r from-accent-secondary to-accent text-primary flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+                            <Link to="/portfolio" aria-label="Explore my portfolio" className="relative w-14 h-14 rounded-full bg-gradient-to-r from-accent-secondary to-accent text-primary flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
                                 <PiPlayBold size={20} className="ml-1" />
-                            </button>
+                            </Link>
                         </div>
                     </div>
                 </motion.div>

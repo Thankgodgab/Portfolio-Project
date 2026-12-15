@@ -1,6 +1,7 @@
 import { FaBars } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 import logo from "../../assets/Gabriel-logo-light.png";
+import logoDark from "../../assets/Gabriel-logo-dark.png";
 import { useState } from "react";
 import { LiaTimesSolid } from "react-icons/lia";
 import CtaBtn from "../organisms/CtaBtn";
@@ -47,9 +48,7 @@ function Header() {
                 </div>
                 <div className="w-[20%] flex items-center justify-end grow p-2.5">
                     <div className="hidden lg:flex items-center justify-center h-full">
-                        <a href="#">
-                            <CtaBtn text="Download CV" />
-                        </a>
+                        <CtaBtn text="Contact Me" to="/contact" />
                     </div>
                     <div className="md:hidden flex items-center justify-center  bg-gradient-to-r from-accent-secondary to-accent rounded-lg text-primary">
                         <button className="p-[10px] w-full h-full flex items-center justify-center" onClick={toggleMenu}>
@@ -59,7 +58,8 @@ function Header() {
                 </div>
             </div>
             <div className={`z-55 fixed top-0 left-0 h-full w-full bg-gradient-to-r from-accent-secondary to-accent p-2.5 flex flex-col transform ${ isMenuOpen ? "translate-x-0" : "-translate-x-full" } transition-transform duration-300 ease-in-out`}>
-                <div className="w-full h-12 flex items-center justify-end border-b-2 border-divider py-[30px]">
+                <div className="w-full h-12 flex items-center justify-between border-b-2 border-divider py-[30px]">
+                    <img src={logoDark} alt="Gabriel logo" className="h-10 w-auto object-contain md:hidden" />
                     <div className="md:hidden flex items-center justify-center  bg-primary rounded-lg text-white">
                         <button className="p-[10px] w-full h-full flex items-center justify-center" onClick={toggleMenu}>
                             <LiaTimesSolid size={20} />
@@ -69,19 +69,19 @@ function Header() {
                 <div className="w-full  flex  justify-start">
                     <ul className="w-full flex flex-col items-center justify-start">
                         <li className="w-full h-full flex items-center group ">
-                             <NavLink to="/" className={({ isActive }) => `py-[15px] px-[15px] text-[16px] font-semibold ${isActive ? "text-yellow-400" : "text-primary"} group-hover:text-accent-secondary transition-colors duration-300 ease-in-out`}>Home</NavLink>
+                             <NavLink to="/" onClick={() => setIsMenuOpen(false)} className={({ isActive }) => `py-[15px] px-[15px] text-[16px] font-semibold text-primary ${isActive ? "underline decoration-primary decoration-2 underline-offset-8" : ""} group-hover:text-accent-secondary transition-colors duration-300 ease-in-out`}>Home</NavLink>
                         </li>
                         <li className="w-full h-full flex items-center group ">
-                             <NavLink to="/about" className={({ isActive }) => `py-[15px] px-[15px] text-[16px] font-semibold ${isActive ? "text-yellow-400" : "text-primary"} group-hover:text-accent-secondary transition-colors duration-300 ease-in-out`}>About</NavLink>
+                             <NavLink to="/about" onClick={() => setIsMenuOpen(false)} className={({ isActive }) => `py-[15px] px-[15px] text-[16px] font-semibold text-primary ${isActive ? "underline decoration-primary decoration-2 underline-offset-8" : ""} group-hover:text-accent-secondary transition-colors duration-300 ease-in-out`}>About</NavLink>
                         </li>
                         <li className="w-full h-full flex items-center group ">
-                             <NavLink to="/services" className={({ isActive }) => `py-[15px] px-[15px] text-[16px] font-semibold ${isActive ? "text-yellow-400" : "text-primary"} group-hover:text-accent-secondary transition-colors duration-300 ease-in-out`}>Services</NavLink>
+                             <NavLink to="/services" onClick={() => setIsMenuOpen(false)} className={({ isActive }) => `py-[15px] px-[15px] text-[16px] font-semibold text-primary ${isActive ? "underline decoration-primary decoration-2 underline-offset-8" : ""} group-hover:text-accent-secondary transition-colors duration-300 ease-in-out`}>Services</NavLink>
                         </li>
                         <li className="w-full h-full flex items-center group ">
-                             <NavLink to="/portfolio" className={({ isActive }) => `py-[15px] px-[15px] text-[16px] font-semibold ${isActive ? "text-yellow-400" : "text-primary"} group-hover:text-accent-secondary transition-colors duration-300 ease-in-out`}>Portfolio</NavLink>
+                             <NavLink to="/portfolio" onClick={() => setIsMenuOpen(false)} className={({ isActive }) => `py-[15px] px-[15px] text-[16px] font-semibold text-primary ${isActive ? "underline decoration-primary decoration-2 underline-offset-8" : ""} group-hover:text-accent-secondary transition-colors duration-300 ease-in-out`}>Portfolio</NavLink>
                         </li>
                         <li className="w-full h-full flex items-center group ">
-                             <NavLink to="/contact" className={({ isActive }) => `py-[15px] px-[15px] text-[16px] font-semibold ${isActive ? "text-yellow-400" : "text-primary"} group-hover:text-accent-secondary transition-colors duration-300 ease-in-out`}>Contact</NavLink>
+                             <NavLink to="/contact" onClick={() => setIsMenuOpen(false)} className={({ isActive }) => `py-[15px] px-[15px] text-[16px] font-semibold text-primary ${isActive ? "underline decoration-primary decoration-2 underline-offset-8" : ""} group-hover:text-accent-secondary transition-colors duration-300 ease-in-out`}>Contact</NavLink>
                         </li>
                     </ul>
                 </div>

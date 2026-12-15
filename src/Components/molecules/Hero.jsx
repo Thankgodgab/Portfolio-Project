@@ -40,7 +40,7 @@ function Hero() {
                     </div>
                 </div>
                 <div className="w-full flex gap-4 items-center justify-start">
-                    <CtaBtn text={hero.buttonText} />
+                    <CtaBtn text={hero.buttonText} to="/contact" />
                 </div>
             </motion.div>
             <motion.div 

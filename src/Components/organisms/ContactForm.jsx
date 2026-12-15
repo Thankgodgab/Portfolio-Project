@@ -1,23 +1,32 @@
-import React, { useState } from 'react'
 import * as Motion from 'motion/react-client'
 import { HiOutlineArrowNarrowRight } from 'react-icons/hi'
-import { HiCheckCircle } from 'react-icons/hi'
+import { siteContent } from '../../constant/websiteContent'
 
 const inputBase =
     'w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-6 text-white placeholder:text-white/30 outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/10 transition-all duration-300'
 
 function ContactForm() {
-    const [submitted, setSubmitted] = useState(false)
-    const [loading, setLoading] = useState(false)
+    const whatsAppHref = siteContent.contact.info.find(({ href }) => href?.startsWith('https://wa.me/'))?.href
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        setLoading(true)
-        // Simulate async submit
-        setTimeout(() => {
-            setLoading(false)
-            setSubmitted(true)
-        }, 1500)
+        const formData = new FormData(e.currentTarget)
+
+        if (!whatsAppHref) {
+            throw new Error('A WhatsApp click-to-chat URL is required to submit the contact form.')
+        }
+
+        const message = encodeURIComponent([
+            'Hi, I would like to discuss a project.',
+            `Name: ${formData.get('firstName')} ${formData.get('lastName')}`,
+            `Email: ${formData.get('email')}`,
+            `Phone: ${formData.get('phone') || 'Not provided'}`,
+            `Subject: ${formData.get('subject')}`,
+            'Message:',
+            formData.get('message'),
+        ].join('\n'))
+
+        window.location.assign(`${whatsAppHref}?text=${message}`)
     }
 
     const fieldVariants = {
@@ -42,33 +51,7 @@ function ContactForm() {
                 discuss your project or answer any questions.
             </Motion.p>
 
-            {submitted ? (
-                /* ── Success State ── */
-                <Motion.div
-                    initial={{ opacity: 0, scale: 0.85 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.6, type: 'spring', stiffness: 200 }}
-                    className="flex flex-col items-center justify-center gap-5 py-16 text-center"
-                >
-                    <div className="w-[80px] h-[80px] rounded-full bg-gradient-to-r from-accent-secondary/20 to-accent/20 border border-accent/30 flex items-center justify-center">
-                        <HiCheckCircle size={44} className="text-accent" />
-                    </div>
-                    <h3 className="text-white text-[24px] font-bold">Message Sent!</h3>
-                    <p className="text-white/60 text-[16px] max-w-[340px]">
-                        Thank you for reaching out. I&apos;ll get back to you within 24 hours.
-                    </p>
-                    <Motion.button
-                        whileHover={{ scale: 1.03 }}
-                        whileTap={{ scale: 0.97 }}
-                        onClick={() => setSubmitted(false)}
-                        className="mt-2 px-8 py-3 rounded-full border border-accent/40 text-accent text-[15px] font-semibold hover:bg-accent/10 transition-all duration-300"
-                    >
-                        Send Another Message
-                    </Motion.button>
-                </Motion.div>
-            ) : (
-                /* ── Contact Form ── */
-                <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
+            <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
                     {/* Row 1: First Name + Last Name */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <Motion.input
@@ -78,6 +61,7 @@ function ContactForm() {
                             whileInView="visible"
                             viewport={{ once: true }}
                             type="text"
+                            name="firstName"
                             placeholder="First Name"
                             required
                             className={inputBase}
@@ -89,6 +73,7 @@ function ContactForm() {
                             whileInView="visible"
                             viewport={{ once: true }}
                             type="text"
+                            name="lastName"
                             placeholder="Last Name"
                             required
                             className={inputBase}
@@ -104,6 +89,7 @@ function ContactForm() {
                             whileInView="visible"
                             viewport={{ once: true }}
                             type="email"
+                            name="email"
                             placeholder="Email Address"
                             required
                             className={inputBase}
@@ -115,12 +101,13 @@ function ContactForm() {
                             whileInView="visible"
                             viewport={{ once: true }}
                             type="tel"
+                            name="phone"
                             placeholder="Phone Number"
                             className={inputBase}
                         />
                     </div>
 
-                    {/* Row 3: Subject (full width) */}
+                    {/* Row 3: Subject (full width)
                     <Motion.input
                         custom={4}
                         variants={fieldVariants}
@@ -128,10 +115,11 @@ function ContactForm() {
                         whileInView="visible"
                         viewport={{ once: true }}
                         type="text"
+                        name="subject"
                         placeholder="Subject"
                         required
                         className={inputBase}
-                    />
+                    /> */}
 
                     {/* Row 4: Message */}
                     <Motion.textarea
@@ -141,6 +129,7 @@ function ContactForm() {
                         whileInView="visible"
                         viewport={{ once: true }}
                         placeholder="Tell me about your project..."
+                        name="message"
                         rows="5"
                         required
                         className={`${inputBase} resize-none`}
@@ -156,33 +145,22 @@ function ContactForm() {
                     >
                         <Motion.button
                             type="submit"
-                            disabled={loading}
                             whileHover={{ scale: 1.03 }}
                             whileTap={{ scale: 0.97 }}
                             className="group flex items-center gap-3 w-fit bg-gradient-to-r from-accent-secondary to-accent px-10 py-4 rounded-full text-primary font-bold text-[16px] md:text-[18px] shadow-lg shadow-accent/20 hover:shadow-accent/40 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
                         >
-                            {loading ? (
-                                <>
-                                    <span className="w-5 h-5 border-2 border-primary/40 border-t-primary rounded-full animate-spin" />
-                                    Sending...
-                                </>
-                            ) : (
-                                <>
-                                    Send Message
-                                    <Motion.span
-                                        className="inline-flex"
-                                        initial={{ x: 0 }}
-                                        whileHover={{ x: 5 }}
-                                        transition={{ type: 'spring', stiffness: 300 }}
-                                    >
-                                        <HiOutlineArrowNarrowRight size={22} />
-                                    </Motion.span>
-                                </>
-                            )}
+                            Send via WhatsApp
+                            <Motion.span
+                                className="inline-flex"
+                                initial={{ x: 0 }}
+                                whileHover={{ x: 5 }}
+                                transition={{ type: 'spring', stiffness: 300 }}
+                            >
+                                <HiOutlineArrowNarrowRight size={22} />
+                            </Motion.span>
                         </Motion.button>
                     </Motion.div>
-                </form>
-            )}
+            </form>
         </div>
     )
 }

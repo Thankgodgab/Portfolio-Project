@@ -34,9 +34,7 @@ function AboutFeatures() {
                         {aboutFeatures.description}
                     </p>
                     <div className="mt-4">
-                        <a href="/contact">
-                            <CtaBtn text={aboutFeatures.buttonText} />
-                        </a>
+                        <CtaBtn text={aboutFeatures.buttonText} to="/contact" />
                     </div>
                 </motion.div>
 
