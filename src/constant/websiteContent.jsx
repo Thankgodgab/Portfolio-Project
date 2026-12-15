@@ -391,7 +391,6 @@ export const siteContent = {
           { name: "Web & Mobile App Development", href: "/services" },
           { name: "Cybersecurity", href: "/services" },
           { name: "Branding", href: "/services" },
-          { name: "Social Media Marketing", href: "/services" },
         ],
       },
       viewMyWork: {

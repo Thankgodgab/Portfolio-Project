@@ -2,12 +2,16 @@ import { FaBars } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 import logo from "../../assets/Gabriel-logo-light.png";
 import logoDark from "../../assets/Gabriel-logo-dark.png";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LiaTimesSolid } from "react-icons/lia";
 import CtaBtn from "../organisms/CtaBtn";
 
 function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+    const [hasScrolled, setHasScrolled] = useState(false);
+    const headerRef = useRef(null);
+    const previousScrollY = useRef(0);
 
     const toggleMenu = () => {
     setIsMenuOpen((prev) => {
@@ -15,8 +19,38 @@ function Header() {
     });
   };
 
+    useEffect(() => {
+        previousScrollY.current = window.scrollY;
+        const headerHeight = headerRef.current?.offsetHeight ?? 0;
+        setHasScrolled(window.scrollY > headerHeight);
+
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+            const threshold = headerRef.current?.offsetHeight ?? 0;
+
+            setHasScrolled(currentScrollY > threshold);
+            if (currentScrollY <= threshold) {
+                setIsHeaderVisible(true);
+            } else if (currentScrollY !== previousScrollY.current) {
+                setIsHeaderVisible(currentScrollY < previousScrollY.current);
+            }
+
+            previousScrollY.current = currentScrollY;
+        };
+
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
     return (
-        <header className="w-full bg-transparent max-h-[100px] flex items-center justify-center  z-5">
+        <>
+        <header
+            ref={headerRef}
+            className={`sticky top-0 z-5 flex w-full max-h-[100px] items-center justify-center transition-transform duration-300 ease-in-out ${hasScrolled ? "bg-primary/95 backdrop-blur-md" : "bg-transparent"}`}
+            style={{
+                transform: isHeaderVisible || isMenuOpen ? "none" : "translateY(-100%)",
+            }}
+        >
             <div className="w-full h-full flex items-center justify-between px-2.5 py-4 border-b border-divider md:border-none">
                 <div className="p-2.5 h-[80px] w-[150px] lg:h-[100px] lg:w-[200px] flex items-center justify-center">
                     <img src={logo} alt="Gabriel logo" className="h-full w-full object-contain" />
@@ -57,7 +91,8 @@ function Header() {
                     </div>
                 </div>
             </div>
-            <div className={`z-55 fixed top-0 left-0 h-full w-full bg-gradient-to-r from-accent-secondary to-accent p-2.5 flex flex-col transform ${ isMenuOpen ? "translate-x-0" : "-translate-x-full" } transition-transform duration-300 ease-in-out`}>
+        </header>
+        <div className={`z-55 fixed top-0 left-0 h-full w-full bg-gradient-to-r from-accent-secondary to-accent p-2.5 flex flex-col transform ${ isMenuOpen ? "translate-x-0" : "-translate-x-full" } transition-transform duration-300 ease-in-out`}>
                 <div className="w-full h-12 flex items-center justify-between border-b-2 border-divider py-[30px]">
                     <img src={logoDark} alt="Gabriel logo" className="h-10 w-auto object-contain md:hidden" />
                     <div className="md:hidden flex items-center justify-center  bg-primary rounded-lg text-white">
@@ -86,8 +121,7 @@ function Header() {
                     </ul>
                 </div>
             </div>
-        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="fixed bottom-5 right-5 bg-accent-secondary text-white p-3 rounded-full shadow-lg hover:bg-accent hover:scale-105 transition transform">↑</button>
-</header>
+        </>
     )
 }
 

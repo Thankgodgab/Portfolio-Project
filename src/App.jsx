@@ -19,7 +19,7 @@ function App() {
   )
 
   return (
-    <div className="w-full min-h-screen bg-primary font-primary overflow-x-hidden">
+    <div className="w-full min-h-screen bg-primary font-primary overflow-x-clip">
       <Header />
       <main className="relative pt-[70px]">
         <div
